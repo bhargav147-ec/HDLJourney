@@ -1,9 +1,24 @@
 Time resolution is 1 ps
-Time=0 | shift=0 | Inputs=0000 | Serial_out=0
-Time=10000 | shift=0 | Inputs=1101 | Serial_out=1
-Time=20000 | shift=1 | Inputs=1101 | Serial_out=1
-Time=30000 | shift=1 | Inputs=1101 | Serial_out=0
-Time=40000 | shift=1 | Inputs=1101 | Serial_out=1
-Time=50000 | shift=1 | Inputs=1101 | Serial_out=0
-Time=60000 | shift=0 | Inputs=1101 | Serial_out=1
-$finish called at time : 70 ns : File "C:/Users/BHARGAV/Downloads/HDLJourney/registers/registers.srcs/sim_1/new/PISO_tb.v" Line 43
+Time=0 | CLK=0 | RST=1 | LOAD=0 | PIN=0000 | SOUT=0
+Time=5000 | CLK=1 | RST=1 | LOAD=0 | PIN=0000 | SOUT=0
+Time=10000 | CLK=0 | RST=0 | LOAD=1 | PIN=1011 | SOUT=0
+Time=15000 | CLK=1 | RST=0 | LOAD=1 | PIN=1011 | SOUT=1
+Time=20000 | CLK=0 | RST=0 | LOAD=0 | PIN=1011 | SOUT=1
+Time=25000 | CLK=1 | RST=0 | LOAD=0 | PIN=1011 | SOUT=0
+Time=30000 | CLK=0 | RST=0 | LOAD=0 | PIN=1011 | SOUT=0
+Time=35000 | CLK=1 | RST=0 | LOAD=0 | PIN=1011 | SOUT=1
+Time=40000 | CLK=0 | RST=0 | LOAD=0 | PIN=1011 | SOUT=1
+Time=45000 | CLK=1 | RST=0 | LOAD=0 | PIN=1011 | SOUT=1
+Time=50000 | CLK=0 | RST=0 | LOAD=0 | PIN=1011 | SOUT=1
+Time=55000 | CLK=1 | RST=0 | LOAD=0 | PIN=1011 | SOUT=0
+Time=60000 | CLK=0 | RST=0 | LOAD=1 | PIN=1100 | SOUT=0
+Time=65000 | CLK=1 | RST=0 | LOAD=1 | PIN=1100 | SOUT=1
+Time=70000 | CLK=0 | RST=0 | LOAD=0 | PIN=1100 | SOUT=1
+Time=75000 | CLK=1 | RST=0 | LOAD=0 | PIN=1100 | SOUT=1
+Time=80000 | CLK=0 | RST=0 | LOAD=0 | PIN=1100 | SOUT=1
+Time=85000 | CLK=1 | RST=0 | LOAD=0 | PIN=1100 | SOUT=0
+Time=90000 | CLK=0 | RST=0 | LOAD=0 | PIN=1100 | SOUT=0
+Time=95000 | CLK=1 | RST=0 | LOAD=0 | PIN=1100 | SOUT=0
+Time=100000 | CLK=0 | RST=0 | LOAD=0 | PIN=1100 | SOUT=0
+Time=105000 | CLK=1 | RST=0 | LOAD=0 | PIN=1100 | SOUT=0
+$finish called at time : 110 ns : File "C:/Users/BHARGAV/Downloads/HDLJourney/registers/registers.srcs/sim_1/new/PISO_tb.v" Line 56

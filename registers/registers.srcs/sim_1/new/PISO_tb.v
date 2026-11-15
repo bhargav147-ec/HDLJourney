@@ -1,46 +1,64 @@
+module piso_tb;
 
-module tb_PISO;
+reg clk;
+reg rst;
+reg load;
+reg [3:0] parallel_in;
+wire serial_out;
 
-    reg i0, i1, i2, i3;
-    reg clk, shift;
-    wire q4;
 
-    // DUT instantiation
-    PISO uut(
-        .i0(i0),
-        .i1(i1),
-        .i2(i2),
-        .i3(i3),
-        .clk(clk),
-        .shift(shift),
-        .q4(q4)
-    );
+piso uut (
+    .clk(clk),
+    .rst(rst),
+    .load(load),
+    .parallel_in(parallel_in),
+    .serial_out(serial_out)
+);
 
-    initial begin
-        clk = 0;
-        forever #5 clk = ~clk;
-    end
 
-    initial begin
-        $monitor("Time=%0t | shift=%b | Inputs=%b%b%b%b | Serial_out=%b",
-                  $time, shift, i3, i2, i1, i0, q4);
+initial begin
+    clk = 0;
+    forever #5 clk = ~clk;
+end
 
-        i0 = 0; i1 = 0; i2 = 0; i3 = 0;
-        shift = 0;
 
-        #10;
-        i0 = 1; i1 = 0; i2 = 1; i3 = 1;
-        shift = 0;
+initial begin
 
-        #10;
+    rst = 1;
+    load = 0;
+    parallel_in = 4'b0000;
 
-        shift = 1;
+    #10;
+    rst = 0;
 
-        #40;
-        shift = 0;
+    
+    load = 1;
+    parallel_in = 4'b1011;
 
-        #10;
-        $finish;
-    end
+    #10;
+
+    
+    load = 0;
+
+    #10;
+    #10;
+    #10;
+    #10;
+
+    load = 1;
+    parallel_in = 4'b1100;
+
+    #10;
+    load = 0;
+
+    #40;
+
+    $finish;
+end
+
+initial begin
+    $monitor("Time=%0t | CLK=%b | RST=%b | LOAD=%b | PIN=%b | SOUT=%b",
+             $time, clk, rst, load, parallel_in, serial_out);
+end
 
 endmodule
